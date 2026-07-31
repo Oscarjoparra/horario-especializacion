@@ -1,0 +1,65 @@
+<h2 class="sr-only">Horario cronológico de la especialización, julio a noviembre 2026, agrupado por mes con cada sesión de clase</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem;font-size:12px">
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#7F77DD;display:inline-block"></span>Humanismo y ciencia</span>
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#1D9E75;display:inline-block"></span>Programación estadística</span>
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#D85A30;display:inline-block"></span>Fundamentos de mat. y estadística</span>
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#BA7517;display:inline-block"></span>Análisis exploratorio de datos</span>
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#378ADD;display:inline-block"></span>Minería de textos</span>
+  <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#D4537E;display:inline-block"></span>Electiva: leyes, ética y protección de datos</span>
+</div>
+<div id="agenda"></div>
+<script>
+const data = [
+ {d:"2026-07-23",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-07-24",dia:"Viernes",curso:"Electiva: leyes, ética y protección de datos",hora:"18:00–19:59",c:"#D4537E"},
+ {d:"2026-07-27",dia:"Lunes",curso:"Programación estadística",hora:"18:00–19:59",c:"#1D9E75"},
+ {d:"2026-07-30",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-07-31",dia:"Viernes",curso:"Electiva: leyes, ética y protección de datos",hora:"18:00–19:59",c:"#D4537E"},
+ {d:"2026-08-10",dia:"Lunes",curso:"Programación estadística",hora:"18:00–19:59",c:"#1D9E75"},
+ {d:"2026-08-13",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-08-21",dia:"Viernes",curso:"Electiva: leyes, ética y protección de datos",hora:"18:00–19:59",c:"#D4537E"},
+ {d:"2026-08-24",dia:"Lunes",curso:"Programación estadística",hora:"18:00–19:59",c:"#1D9E75"},
+ {d:"2026-08-27",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-09-04",dia:"Viernes",curso:"Electiva: leyes, ética y protección de datos",hora:"18:00–19:59",c:"#D4537E"},
+ {d:"2026-09-07",dia:"Lunes",curso:"Programación estadística",hora:"18:00–19:59",c:"#1D9E75"},
+ {d:"2026-09-10",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-09-14",dia:"Lunes",curso:"Programación estadística",hora:"18:00–19:59",c:"#1D9E75"},
+ {d:"2026-09-17",dia:"Jueves",curso:"Fundamentos de mat. y estadística",hora:"18:00–19:59",c:"#D85A30"},
+ {d:"2026-09-18",dia:"Viernes",curso:"Electiva: leyes, ética y protección de datos",hora:"18:00–19:59",c:"#D4537E"},
+ {d:"2026-09-21",dia:"Lunes",curso:"Minería de textos",hora:"18:00–19:59",c:"#378ADD"},
+ {d:"2026-09-25",dia:"Viernes",curso:"Análisis exploratorio de datos",hora:"18:00–19:59",c:"#BA7517"},
+ {d:"2026-09-28",dia:"Lunes",curso:"Minería de textos",hora:"18:00–19:59",c:"#378ADD"},
+ {d:"2026-10-02",dia:"Viernes",curso:"Análisis exploratorio de datos",hora:"18:00–19:59",c:"#BA7517"},
+ {d:"2026-10-02",dia:"Viernes",curso:"Humanismo y ciencia",hora:"20:00–21:59",c:"#7F77DD"},
+ {d:"2026-10-19",dia:"Lunes",curso:"Minería de textos",hora:"18:00–19:59",c:"#378ADD"},
+ {d:"2026-10-23",dia:"Viernes",curso:"Análisis exploratorio de datos",hora:"18:00–19:59",c:"#BA7517"},
+ {d:"2026-10-23",dia:"Viernes",curso:"Humanismo y ciencia",hora:"20:00–21:59",c:"#7F77DD"},
+ {d:"2026-11-09",dia:"Lunes",curso:"Minería de textos",hora:"18:00–19:59",c:"#378ADD"},
+ {d:"2026-11-13",dia:"Viernes",curso:"Análisis exploratorio de datos",hora:"18:00–19:59",c:"#BA7517"},
+ {d:"2026-11-13",dia:"Viernes",curso:"Humanismo y ciencia",hora:"20:00–21:59",c:"#7F77DD"},
+ {d:"2026-11-23",dia:"Lunes",curso:"Minería de textos",hora:"18:00–19:59",c:"#378ADD"},
+ {d:"2026-11-27",dia:"Viernes",curso:"Análisis exploratorio de datos",hora:"18:00–19:59",c:"#BA7517"},
+ {d:"2026-11-27",dia:"Viernes",curso:"Humanismo y ciencia",hora:"20:00–21:59",c:"#7F77DD"},
+];
+const meses = {"07":"Julio 2026","08":"Agosto 2026","09":"Septiembre 2026","10":"Octubre 2026","11":"Noviembre 2026"};
+data.sort((a,b)=>a.d.localeCompare(b.d) || a.hora.localeCompare(b.hora));
+let html = "";
+let curMonth = "";
+for (const ev of data) {
+  const m = ev.d.slice(5,7);
+  if (m !== curMonth) {
+    curMonth = m;
+    html += `<h3 style="margin:1.25rem 0 0.5rem">${meses[m]}</h3>`;
+  }
+  const day = ev.d.slice(8,10);
+  html += `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--border)">
+    <div style="width:34px;text-align:center;font-weight:500;font-size:14px">${day}</div>
+    <div style="width:10px;height:10px;border-radius:50%;background:${ev.c};flex-shrink:0"></div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px">${ev.curso}</div>
+      <div style="font-size:12px;color:var(--text-secondary)">${ev.dia} · ${ev.hora}</div>
+    </div>
+  </div>`;
+}
+document.getElementById('agenda').innerHTML = html;
+</script>
